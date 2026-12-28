@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: #06070b;
+    background-image:
+      radial-gradient(60rem 36rem at 15% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(50rem 34rem at 85% -12%, rgba(168, 85, 247, 0.14), transparent 60%),
+      radial-gradient(46rem 28rem at 50% 105%, rgba(236, 72, 153, 0.08), transparent 65%);
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      sans-serif;
+  }
+}
+
+/* Custom sleek range slider for stage controls */
+input[type="range"].fx-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].fx-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #f8fafc;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].fx-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].fx-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f8fafc;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+  cursor: pointer;
+}
+
+/* Syntax highlighting theme for live source viewer */
+.fx-code-view .hljs-comment,
+.fx-code-view .hljs-quote {
+  color: #64748b;
+  font-style: italic;
+}
+
+.fx-code-view .hljs-keyword,
+.fx-code-view .hljs-selector-tag,
+.fx-code-view .hljs-meta-keyword {
+  color: #c084fc;
+}
+
+.fx-code-view .hljs-string,
+.fx-code-view .hljs-attr,
+.fx-code-view .hljs-template-tag,
+.fx-code-view .hljs-addition {
+  color: #34d399;
+}
+
+.fx-code-view .hljs-number,
+.fx-code-view .hljs-literal,
+.fx-code-view .hljs-symbol,
+.fx-code-view .hljs-variable.constant_ {
+  color: #fbbf24;
+}
+
+.fx-code-view .hljs-title,
+.fx-code-view .hljs-title.function_,
+.fx-code-view .hljs-section {
+  color: #38bdf8;
+}
+
+.fx-code-view .hljs-title.class_,
+.fx-code-view .hljs-type,
+.fx-code-view .hljs-built_in {
+  color: #67e8f9;
+}
+
+.fx-code-view .hljs-tag,
+.fx-code-view .hljs-name,
+.fx-code-view .hljs-selector-class,
+.fx-code-view .hljs-selector-id {
+  color: #f472b6;
+}
+
+.fx-code-view .hljs-params,
+.fx-code-view .hljs-property,
+.fx-code-view .hljs-attribute {
+  color: #93c5fd;
+}
+
+.fx-code-view .hljs-operator,
+.fx-code-view .hljs-punctuation {
+  color: #94a3b8;
+}
+
+.fx-code-view .hljs-subst,
+.fx-code-view .hljs-variable {
+  color: #e2e8f0;
+}
