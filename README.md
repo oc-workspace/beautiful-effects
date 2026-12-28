@@ -11,6 +11,7 @@
 | `aurora-ribbon` | 极光丝带 Aurora Mesh Ribbon | Shader / WebGL | WebGL Fragment Shader + 指针能量场扰动 |
 | `let-it-snow` | 冬夜飘雪 Let It Snow | Canvas 2D | 动态积雪高度场 + 堆雪人互动 + 场景机关 + 离屏霜窗 + Web Audio 合成音效 |
 | `let-it-snow-papercut` | 剪纸冬夜 Let It Snow · Papercut | Canvas 2D | 扁平剪影场景 + 动态积雪高度场 + 一键铲雪 |
+| `let-it-snow-papercut-cozy` | 剪纸冬夜 · 暖屋 Let It Snow · Cozy Papercut | Canvas 2D | 屋顶 / 松枝 / 地面多表面积雪 + 炊烟与摇曳灯火 + 点击阵风 + 堆雪人 |
 | `magnetic-constellation` | 磁力星图 Magnetic Constellation | Canvas 2D | 高帧率粒子引力网 + 点击脉冲冲击波 |
 | `prismatic-holo-card` | 棱镜全息卡 Prismatic Holo Card | CSS 3D | 3D 倾角追踪 + 虹彩镭射箔片与高光反射 |
 | `liquid-metaball` | 液态融球 Liquid Metaball Glow | SVG / Physics | SVG Gooey 滤镜 + 物理融合追踪 |

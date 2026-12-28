@@ -50,7 +50,13 @@ describe("effects registry", () => {
     expect(snow).toBeDefined();
     expect(snow?.category).toBe("canvas");
     expect(getDefaultParams(snow!).snowDensity).toBe(150);
-    expect(filterEffects(EFFECTS, "canvas", "堆雪人").map((e) => e.id)).toEqual(["let-it-snow"]);
-    expect(filterEffects(EFFECTS, "canvas", "剪纸").map((e) => e.id)).toEqual(["let-it-snow-papercut"]);
+    expect(filterEffects(EFFECTS, "canvas", "堆雪人").map((e) => e.id)).toEqual([
+      "let-it-snow",
+      "let-it-snow-papercut-cozy",
+    ]);
+    expect(filterEffects(EFFECTS, "canvas", "剪纸").map((e) => e.id)).toEqual([
+      "let-it-snow-papercut",
+      "let-it-snow-papercut-cozy",
+    ]);
   });
 });

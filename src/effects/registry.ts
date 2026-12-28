@@ -1,6 +1,7 @@
 import { auroraRibbonEffect } from "./aurora-ribbon";
 import { letItSnowEffect } from "./let-it-snow";
 import { letItSnowPapercutEffect } from "./let-it-snow-papercut";
+import { letItSnowPapercutCozyEffect } from "./let-it-snow-papercut-cozy";
 import { liquidMetaballEffect } from "./liquid-metaball";
 import { magneticConstellationEffect } from "./magnetic-constellation";
 import { prismaticHoloCardEffect } from "./prismatic-holo-card";
@@ -10,6 +11,7 @@ export const EFFECTS: EffectDefinition[] = [
   auroraRibbonEffect,
   letItSnowEffect,
   letItSnowPapercutEffect,
+  letItSnowPapercutCozyEffect,
   magneticConstellationEffect,
   prismaticHoloCardEffect,
   liquidMetaballEffect,
