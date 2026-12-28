@@ -1,6 +1,7 @@
-import { Shovel } from "lucide-react";
+import { Shovel, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { EffectDefinition, EffectRenderProps } from "../types";
+import { useWinterMusic } from "./music";
 
 interface Flake {
   x: number;
@@ -16,6 +17,9 @@ const MIN_SCENE_W = 440;
 const BASE_DEPTH = 4;
 const MAX_DEPTH = 42;
 
+const buttonClass =
+  "inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-slate-100 backdrop-blur-xl transition hover:bg-black/80";
+
 const groundY = (x: number) => 318 + 14 * Math.sin(x / 95) + 7 * Math.sin(x / 41 + 1);
 
 function PapercutSnowCanvas({ mode, paused, params }: EffectRenderProps) {
@@ -23,6 +27,7 @@ function PapercutSnowCanvas({ mode, paused, params }: EffectRenderProps) {
   const paramsRef = useRef(params);
   const pausedRef = useRef(paused);
   const shovelRef = useRef<() => void>(() => {});
+  const { musicOn, toggleMusic } = useWinterMusic(paused, params.wind ?? 5);
 
   paramsRef.current = params;
   pausedRef.current = paused;
@@ -225,15 +230,27 @@ function PapercutSnowCanvas({ mode, paused, params }: EffectRenderProps) {
         className="block h-full w-full"
       />
       {mode === "stage" && (
-        <button
-          type="button"
-          onClick={() => shovelRef.current()}
-          className="absolute left-4 top-56 z-10 inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-black/60 px-3 py-2 text-xs text-slate-100 backdrop-blur-xl transition hover:bg-black/80 sm:bottom-5 sm:left-5 sm:top-auto"
-          title="把积雪铲回初始厚度"
-        >
-          <Shovel className="h-3.5 w-3.5" />
-          <span>铲雪</span>
-        </button>
+        <div className="absolute left-4 top-56 z-10 flex gap-2 sm:bottom-5 sm:left-5 sm:top-auto">
+          <button
+            type="button"
+            onClick={() => shovelRef.current()}
+            className={buttonClass}
+            title="把积雪铲回初始厚度"
+          >
+            <Shovel className="h-3.5 w-3.5" />
+            <span>铲雪</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={musicOn}
+            onClick={toggleMusic}
+            className={buttonClass}
+            title="开关原创冬夜配乐（含风声与铃声）"
+          >
+            {musicOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            <span>{musicOn ? "音乐开" : "音乐关"}</span>
+          </button>
+        </div>
       )}
     </div>
   );
@@ -245,11 +262,11 @@ export const letItSnowPapercutEffect: EffectDefinition = {
   subtitle: "Let It Snow · Papercut",
   category: "canvas",
   categoryLabel: "Canvas 2D",
-  tech: ["Canvas 2D", "Flat Papercut", "Snow Heightmap"],
-  tags: ["雪景", "飘雪", "积雪", "剪纸", "扁平"],
+  tech: ["Canvas 2D", "Flat Papercut", "Snow Heightmap", "Web Audio"],
+  tags: ["雪景", "飘雪", "积雪", "剪纸", "扁平", "音乐"],
   description:
-    "以纯色剪影叠出的极简冬夜：雪花随风飘过小木屋与松林，逐片落地堆成起伏的雪坡，积得太厚时一键铲雪重来。",
-  interactionHint: "调节雪量与风向，看积雪慢慢变厚，再点左侧「铲雪」清空",
+    "以纯色剪影叠出的极简冬夜：雪花随风飘过小木屋与松林，逐片落地堆成起伏的雪坡，积得太厚时一键铲雪重来；可开启实时合成的原创冬夜配乐。",
+  interactionHint: "调节雪量与风向，看积雪慢慢变厚；左侧可铲雪、开音乐",
   accent: "#ffcf70",
   params: [
     { key: "snowfall", label: "雪量", min: 20, max: 600, step: 10, defaultValue: 220 },

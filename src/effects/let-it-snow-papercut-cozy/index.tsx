@@ -1,5 +1,6 @@
-import { Flame, Shovel, Snowflake, Wind } from "lucide-react";
+import { Flame, Shovel, Snowflake, Volume2, VolumeX, Wind } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useWinterMusic } from "../let-it-snow-papercut/music";
 import type { EffectDefinition, EffectRenderProps } from "../types";
 import {
   cabinBase,
@@ -71,6 +72,7 @@ function CozyPapercutCanvas({ mode, paused, params }: EffectRenderProps) {
   const [lit, setLit] = useState(true);
   const [building, setBuilding] = useState(false);
   const [snowmanCount, setSnowmanCount] = useState(1);
+  const { musicOn, toggleMusic } = useWinterMusic(paused, params.wind ?? 5);
 
   const paramsRef = useRef(params);
   const pausedRef = useRef(paused);
@@ -525,6 +527,16 @@ function CozyPapercutCanvas({ mode, paused, params }: EffectRenderProps) {
             <Shovel className="h-3.5 w-3.5" />
             <span>铲雪</span>
           </button>
+          <button
+            type="button"
+            aria-pressed={musicOn}
+            onClick={toggleMusic}
+            className={buttonClass(musicOn)}
+            title="开关原创冬夜配乐（含风声与铃声）"
+          >
+            {musicOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            <span>{musicOn ? "音乐开" : "音乐关"}</span>
+          </button>
         </div>
       )}
     </div>
@@ -537,10 +549,10 @@ export const letItSnowPapercutCozyEffect: EffectDefinition = {
   subtitle: "Let It Snow · Cozy Papercut",
   category: "canvas",
   categoryLabel: "Canvas 2D",
-  tech: ["Canvas 2D", "Multi-surface Snow", "Particle Gusts"],
-  tags: ["雪景", "飘雪", "积雪", "剪纸", "扁平", "堆雪人", "炊烟", "阵风", "交互"],
+  tech: ["Canvas 2D", "Multi-surface Snow", "Particle Gusts", "Web Audio"],
+  tags: ["雪景", "飘雪", "积雪", "剪纸", "扁平", "堆雪人", "炊烟", "阵风", "音乐", "交互"],
   description:
-    "「剪纸冬夜」的升级版：雪会积在屋顶、松枝与地面，烟囱飘着炊烟，窗里灯火摇曳；点击夜空刮起阵风抖落积雪，还能在雪地上堆雪人。",
+    "「剪纸冬夜」的升级版：雪会积在屋顶、松枝与地面，烟囱飘着炊烟，窗里灯火摇曳；点击夜空刮起阵风抖落积雪，还能在雪地上堆雪人、听原创冬夜配乐。",
   interactionHint: "点夜空刮阵风，点小屋开关灯火，打开「堆雪人」后点雪地",
   accent: "#ffb457",
   params: [

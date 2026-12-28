@@ -5,6 +5,7 @@ import { letItSnowPapercutCozyEffect } from "./let-it-snow-papercut-cozy";
 import { liquidMetaballEffect } from "./liquid-metaball";
 import { magneticConstellationEffect } from "./magnetic-constellation";
 import { prismaticHoloCardEffect } from "./prismatic-holo-card";
+import { snowVeilEffect } from "./snow-veil";
 import type { EffectCategory, EffectDefinition } from "./types";
 
 export const EFFECTS: EffectDefinition[] = [
@@ -12,6 +13,7 @@ export const EFFECTS: EffectDefinition[] = [
   letItSnowEffect,
   letItSnowPapercutEffect,
   letItSnowPapercutCozyEffect,
+  snowVeilEffect,
   magneticConstellationEffect,
   prismaticHoloCardEffect,
   liquidMetaballEffect,

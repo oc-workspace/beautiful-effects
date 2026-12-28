@@ -25,6 +25,11 @@ describe("effect source loader", () => {
     expect(loaded[1].code.length).toBeGreaterThan(100);
   });
 
+  it("exposes the standalone overlay script and shared music module", () => {
+    expect(getEffectSourceManifest("snow-veil").map((f) => f.path)).toEqual(["index.tsx", "snow-overlay.js"]);
+    expect(getEffectSourceManifest("let-it-snow-papercut").map((f) => f.path)).toEqual(["index.tsx", "music.ts"]);
+  });
+
   it("loads single-file effect source lazily and handles unknown IDs safely", async () => {
     const auroraFiles = await loadEffectSources("aurora-ribbon");
     expect(auroraFiles).toHaveLength(1);
